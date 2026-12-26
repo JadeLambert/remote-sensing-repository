@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graph id="InSAR">
+  <version>1.0</version>
+  <node id="Read">
+    <operator>Read</operator>
+    <sources />
+    <parameters>
+      <file>/content/insar_work/products/pre_flt.dim</file>
+    </parameters>
+  </node>
+  <node id="Process">
+    <operator>Terrain-Correction</operator>
+    <sources>
+      <sourceProduct refid="Read" />
+    </sources>
+    <parameters>
+      <sourceBands>Phase_ifg_VV_21Jun2021_03Jul2021</sourceBands>
+      <demName>SRTM 3Sec</demName>
+      <demResamplingMethod>BILINEAR_INTERPOLATION</demResamplingMethod>
+      <imgResamplingMethod>NEAREST_NEIGHBOUR</imgResamplingMethod>
+      <pixelSpacingInMeter>20.0</pixelSpacingInMeter>
+    </parameters>
+  </node>
+  <node id="Write">
+    <operator>Write</operator>
+    <sources>
+      <sourceProduct refid="Process" />
+    </sources>
+    <parameters>
+      <file>/content/insar_work/pre_phase_full.tif</file>
+      <formatName>GeoTIFF</formatName>
+    </parameters>
+  </node>
+</graph>

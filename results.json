@@ -1,0 +1,162 @@
+{
+  "github_url": "https://github.com/JadeLambert/remote-sensing-repository",
+  "ml": "4 x 1",
+  "mmu_m2": 800,
+  "tc_spacing": 20.0,
+  "assets": {
+    "phase_co": "projects/remote-sensing-sar-processing/assets/s1_limburg_phase_co",
+    "coh_co": "projects/remote-sensing-sar-processing/assets/s1_limburg_coh_co",
+    "coh_pre": "projects/remote-sensing-sar-processing/assets/s1_limburg_coh_pre"
+  },
+  "asset_list": "projects/remote-sensing-sar-processing/assets/s1_limburg_phase_co, projects/remote-sensing-sar-processing/assets/s1_limburg_coh_co, projects/remote-sensing-sar-processing/assets/s1_limburg_coh_pre",
+  "slc_pre": "S1A_IW_SLC__1SDV_20210621T055049_20210621T055116_038434_048908_7E17",
+  "slc_before": "S1A_IW_SLC__1SDV_20210703T055050_20210703T055117_038609_048E45_35F7",
+  "slc_after": "S1A_IW_SLC__1SDV_20210715T055051_20210715T055118_038784_049389_89EF",
+  "grd_before": "S1A_IW_GRDH_1SDV_20210703T055026_20210703T055051_038609_048E45_DD91, S1A_IW_GRDH_1SDV_20210703T055051_20210703T055116_038609_048E45_3ADC",
+  "grd_after": "S1A_IW_GRDH_1SDV_20210715T055027_20210715T055052_038784_049389_5004, S1A_IW_GRDH_1SDV_20210715T055052_20210715T055117_038784_049389_2074",
+  "bperp_co": -3,
+  "bperp_pre": 35,
+  "incidence": 37.8,
+  "median_dVV": 1.09,
+  "median_dVH": 1.22,
+  "table_sites": [
+    [
+      "Site",
+      "VV before",
+      "VV after",
+      "VH before",
+      "VH after",
+      "VH-VV before",
+      "VH-VV after"
+    ],
+    [
+      "Itteren-Borgharen meander",
+      "-11.3",
+      "-17.7",
+      "-17.3",
+      "-24.2",
+      "-6.0",
+      "-6.5"
+    ],
+    [
+      "Geul valley (Geulhem)",
+      "-9.3",
+      "-8.4",
+      "-15.7",
+      "-15.1",
+      "-6.4",
+      "-6.6"
+    ],
+    [
+      "Valkenburg centre",
+      "-4.6",
+      "-1.9",
+      "-12.3",
+      "-10.7",
+      "-7.8",
+      "-8.7"
+    ],
+    [
+      "Boschpoort solar park",
+      "-9.6",
+      "-8.3",
+      "-17.4",
+      "-15.0",
+      "-7.8",
+      "-6.7"
+    ],
+    [
+      "Eijsder Beemden lake",
+      "-14.4",
+      "-15.4",
+      "-23.7",
+      "-23.8",
+      "-9.3",
+      "-8.4"
+    ]
+  ],
+  "swaths": "IW2",
+  "bursts": "2021-07-03 IW2: 1-2; 2021-07-15 IW2: 1-2; 2021-06-21 IW2: 1-2",
+  "wavelength_cm": 5.55,
+  "fringe_cm": 2.77,
+  "T_VV": -12.8,
+  "T_VH": -19.7,
+  "area_VV": "2.209",
+  "area_VH": "2.233",
+  "area_both": "1.639",
+  "area_single": "1.164",
+  "area_urban": "0.396",
+  "area_total": "2.803",
+  "coh_co_flood": "0.14",
+  "coh_co_land": "0.19",
+  "coh_pre_flood": "0.18",
+  "coh_pre_land": "0.20",
+  "table_sens": [
+    [
+      "Threshold shift (dB)",
+      "VV area (km2)",
+      "VH area (km2)"
+    ],
+    [
+      "-1",
+      "2.163",
+      "2.143"
+    ],
+    [
+      "+0",
+      "2.209",
+      "2.233"
+    ],
+    [
+      "+1",
+      "2.152",
+      "2.170"
+    ]
+  ],
+  "s2_after": "2021-07-19",
+  "s2_cloud": "22%",
+  "table_validation": [
+    [
+      "Location",
+      "Flood both (km2)",
+      "One pol. (km2)",
+      "Median dVV (dB)",
+      "Median coherence"
+    ],
+    [
+      "Itteren-Borgharen meander",
+      "0.288",
+      "0.099",
+      "-0.7",
+      "0.14"
+    ],
+    [
+      "Geul valley (Geulhem)",
+      "0.079",
+      "0.048",
+      "0.5",
+      "0.17"
+    ],
+    [
+      "Valkenburg centre",
+      "0.000",
+      "0.000",
+      "2.1",
+      "0.39"
+    ],
+    [
+      "Boschpoort solar park",
+      "0.000",
+      "0.000",
+      "1.2",
+      "0.21"
+    ],
+    [
+      "Eijsder Beemden lake",
+      "0.001",
+      "0.018",
+      "1.0",
+      "0.16"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graph id="InSAR">
+  <version>1.0</version>
+  <node id="Read">
+    <operator>Read</operator>
+    <sources />
+    <parameters>
+      <file>/content/insar_work/products/pre_IW2_deb.dim</file>
+    </parameters>
+  </node>
+  <node id="Process">
+    <operator>TopoPhaseRemoval</operator>
+    <sources>
+      <sourceProduct refid="Read" />
+    </sources>
+    <parameters>
+      <demName>SRTM 3Sec</demName>
+    </parameters>
+  </node>
+  <node id="Write">
+    <operator>Write</operator>
+    <sources>
+      <sourceProduct refid="Process" />
+    </sources>
+    <parameters>
+      <file>/content/insar_work/products/pre_topo.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+</graph>

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graph id="InSAR">
+  <version>1.0</version>
+  <node id="Read">
+    <operator>Read</operator>
+    <sources />
+    <parameters>
+      <file>/content/insar_work/products/pre_ml.dim</file>
+    </parameters>
+  </node>
+  <node id="Process">
+    <operator>GoldsteinPhaseFiltering</operator>
+    <sources>
+      <sourceProduct refid="Read" />
+    </sources>
+    <parameters>
+      <useCoherenceMask>false</useCoherenceMask>
+    </parameters>
+  </node>
+  <node id="Write">
+    <operator>Write</operator>
+    <sources>
+      <sourceProduct refid="Process" />
+    </sources>
+    <parameters>
+      <file>/content/insar_work/products/pre_flt.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+</graph>

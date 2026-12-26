@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graph id="InSAR">
+  <version>1.0</version>
+  <node id="Read">
+    <operator>Read</operator>
+    <sources />
+    <parameters>
+      <file>/content/insar_work/products/co_topo.dim</file>
+    </parameters>
+  </node>
+  <node id="Process">
+    <operator>Multilook</operator>
+    <sources>
+      <sourceProduct refid="Read" />
+    </sources>
+    <parameters>
+      <sourceBands>i_ifg_VV_03Jul2021_15Jul2021,q_ifg_VV_03Jul2021_15Jul2021,coh_IW2_VV_03Jul2021_15Jul2021</sourceBands>
+      <nRgLooks>4</nRgLooks>
+      <nAzLooks>1</nAzLooks>
+      <grSquarePixel>false</grSquarePixel>
+      <outputIntensity>false</outputIntensity>
+    </parameters>
+  </node>
+  <node id="Write">
+    <operator>Write</operator>
+    <sources>
+      <sourceProduct refid="Process" />
+    </sources>
+    <parameters>
+      <file>/content/insar_work/products/co_ml.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+</graph>

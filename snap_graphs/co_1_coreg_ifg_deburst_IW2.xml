@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graph id="InSAR">
+  <version>1.0</version>
+  <node id="Read1">
+    <operator>Read</operator>
+    <sources />
+    <parameters>
+      <file>/content/insar_work/slc/S1A_IW_SLC__1SDV_20210703T055050_20210703T055117_038609_048E45_35F7.zip</file>
+    </parameters>
+  </node>
+  <node id="Split1">
+    <operator>TOPSAR-Split</operator>
+    <sources>
+      <sourceProduct refid="Read1" />
+    </sources>
+    <parameters>
+      <subswath>IW2</subswath>
+      <selectedPolarisations>VV</selectedPolarisations>
+      <firstBurstIndex>1</firstBurstIndex>
+      <lastBurstIndex>2</lastBurstIndex>
+    </parameters>
+  </node>
+  <node id="Orbit1">
+    <operator>Apply-Orbit-File</operator>
+    <sources>
+      <sourceProduct refid="Split1" />
+    </sources>
+    <parameters>
+      <orbitType>Sentinel Precise (Auto Download)</orbitType>
+      <polyDegree>3</polyDegree>
+      <continueOnFail>false</continueOnFail>
+    </parameters>
+  </node>
+  <node id="Read2">
+    <operator>Read</operator>
+    <sources />
+    <parameters>
+      <file>/content/insar_work/slc/S1A_IW_SLC__1SDV_20210715T055051_20210715T055118_038784_049389_89EF.zip</file>
+    </parameters>
+  </node>
+  <node id="Split2">
+    <operator>TOPSAR-Split</operator>
+    <sources>
+      <sourceProduct refid="Read2" />
+    </sources>
+    <parameters>
+      <subswath>IW2</subswath>
+      <selectedPolarisations>VV</selectedPolarisations>
+      <firstBurstIndex>1</firstBurstIndex>
+      <lastBurstIndex>2</lastBurstIndex>
+    </parameters>
+  </node>
+  <node id="Orbit2">
+    <operator>Apply-Orbit-File</operator>
+    <sources>
+      <sourceProduct refid="Split2" />
+    </sources>
+    <parameters>
+      <orbitType>Sentinel Precise (Auto Download)</orbitType>
+      <polyDegree>3</polyDegree>
+      <continueOnFail>false</continueOnFail>
+    </parameters>
+  </node>
+  <node id="Coreg">
+    <operator>Back-Geocoding</operator>
+    <sources>
+      <sourceProduct refid="Orbit1" />
+      <sourceProduct.1 refid="Orbit2" />
+    </sources>
+    <parameters>
+      <demName>SRTM 3Sec</demName>
+      <maskOutAreaWithoutElevation>true</maskOutAreaWithoutElevation>
+      <outputDerampDemodPhase>false</outputDerampDemodPhase>
+    </parameters>
+  </node>
+  <node id="Ifg">
+    <operator>Interferogram</operator>
+    <sources>
+      <sourceProduct refid="Coreg" />
+    </sources>
+    <parameters>
+      <subtractFlatEarthPhase>true</subtractFlatEarthPhase>
+      <subtractTopographicPhase>false</subtractTopographicPhase>
+      <includeCoherence>true</includeCoherence>
+    </parameters>
+  </node>
+  <node id="Deburst">
+    <operator>TOPSAR-Deburst</operator>
+    <sources>
+      <sourceProduct refid="Ifg" />
+    </sources>
+    <parameters />
+  </node>
+  <node id="Write">
+    <operator>Write</operator>
+    <sources>
+      <sourceProduct refid="Deburst" />
+    </sources>
+    <parameters>
+      <file>/content/insar_work/products/co_IW2_deb.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+</graph>
